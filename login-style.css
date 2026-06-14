@@ -1,0 +1,478 @@
+/* =====================================================
+   UI/UX PRO MAX TOKEN SYSTEM — Porsche Luxe Drive
+   ===================================================== */
+:root {
+    --black: #000000;
+    --black-soft: #020202;
+    --surface: #050505;
+    --surface-raised: #070707;
+    --surface-2: #080808;
+    --surface-3: #090909;
+    --surface-alt: #030303;
+    --surface-muted: #060606;
+    --surface-blueblack: #0a0a12;
+    --surface-green: #0a1a0a;
+    --surface-red: #1a0000;
+    --surface-red-soft: #1a0a0a;
+    --surface-amber: #1a1000;
+    --surface-gold-deep: #0d0a00;
+    --surface-gold-soft: #110c00;
+    --surface-line: #111111;
+    --surface-ink: #0e0e0e;
+    --border: #151515;
+    --border-strong: #1a1a1a;
+    --border-raised: #1c1c1c;
+    --border-soft: #1e1e1e;
+    --border-ui: #222222;
+    --border-mobile: #232323;
+    --border-muted: #333333;
+    --border-danger: #3e0000;
+    --border-danger-soft: #3e1e1e;
+    --border-success: #1e3e1e;
+    --border-gold-deep: #3a2800;
+    --border-classic: #3a2e10;
+    --border-electric: #0d2a3a;
+    --text: #ffffff;
+    --text-plain: #ffffff;
+    --text-platinum: #e8e8e8;
+    --text-soft: #cccccc;
+    --text-soft-2: #cfcfcf;
+    --text-muted: #888888;
+    --text-mid: #777777;
+    --text-dim: #555555;
+    --text-subtle: #666666;
+    --text-ghost: #444444;
+    --text-low: #333333;
+    --text-disabled: #2a2a2a;
+    --text-placeholder: #242424;
+    --input-disabled: #bdbdbd;
+    --muted-strong: #808080;
+    --neutral: #b0b0b0;
+    --gold: #ffb700;
+    --gold-hover: #e6a500;
+    --gold-bright: #ffc933;
+    --gold-rich: #ffd700;
+    --gold-old: #c8a830;
+    --gold-alpha-06: #ffb70010;
+    --gold-alpha-27: #ffb70044;
+    --gold-alpha-33: #ffb70055;
+    --white-alpha-13: #ffffff22;
+    --white-alpha-20: #ffffff33;
+    --electric: #00b4ff;
+    --electric-alpha-33: #00b4ff55;
+    --classic-alpha-33: #c8a83055;
+    --danger: #ff6b6b;
+    --danger-strong: #ff4444;
+    --success: #66ff88;
+    --success-mid: #4caf50;
+    --link-muted: #aaaaaa;
+    --glass: rgba(5, 5, 5, 0.74);
+    --glass-strong: rgba(0, 0, 0, 0.78);
+    --glass-soft: rgba(255, 255, 255, 0.06);
+    --border-glass: rgba(255, 255, 255, 0.10);
+    --border-gold: rgba(255, 183, 0, 0.34);
+    --shadow: rgba(0, 0, 0, 0.55);
+    --shadow-gold: rgba(255, 183, 0, 0.16);
+    --font-display: 'Oswald', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --transition: 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    --transition-slow: 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    --spring: 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reset & Fonts - Salin dasar-dasar dari stylecss.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--black);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Navbar - Gaya minimalist yang sama seperti di halaman utama */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 5%;
+    background-color: var(--black);
+    border-bottom: 1px solid var(--border-strong);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    width: 240px;
+    max-width: 32vw;
+    height: auto;
+    object-fit: contain;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+}
+
+.nav-item {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition:  transform var(--transition), opacity var(--transition);
+}
+
+.nav-item:hover {
+    color: var(--text-muted);
+}
+
+/* Modifikasi Hero Section untuk Login */
+.hero-login {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 5%;
+    min-height: 80vh;
+    position: relative;
+    background-image:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.62) 48%, rgba(0, 0, 0, 0.82) 100%),
+        url('assets/login bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    max-width: 50%;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-tag {
+    font-size: 0.7rem;
+    color: var(--text-subtle);
+    letter-spacing: 3px;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 5rem;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 0.95;
+    color: var(--text);
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hero-title .highlight {
+    color: var(--gold); /* Warna aksen emas premium */
+}
+
+.hero-desc {
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+    max-width: 80%;
+}
+
+/* Login Card - Menggunakan gaya gelap hero-stats dari halaman utama */
+.login-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    padding: 40px;
+    width: 400px;
+}
+
+.stats-title {
+    font-size: 0.75rem;
+    color: var(--text-subtle);
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+/* Login Form UI */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-input {
+    background-color: transparent;
+    border: 1px solid var(--border-muted); /* Border tipis abu-abu */
+    color: var(--text);
+    padding: 15px;
+    font-size: 0.9rem;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    transition:  transform var(--transition), opacity var(--transition);
+}
+
+.form-input:focus {
+    border-color: var(--gold); /* Border emas saat fokus */
+}
+
+.action-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.forgot-pass {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+}
+
+.forgot-pass:hover {
+    color: var(--gold);
+}
+
+.btn-signin {
+    background-color: var(--gold); /* Emas premium */
+    color: var(--black); /* Teks hitam kontras */
+    border: none;
+    padding: 15px 30px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:  transform var(--transition), opacity var(--transition);
+}
+
+.btn-signin:hover {
+    background-color: var(--gold-hover);
+}
+/* Contact Us Improved Design */
+.contact-section {
+    padding: 80px 5%;
+    background-color: var(--surface);
+    border-top: 1px solid var(--border-strong);
+    text-align: center;
+}
+
+.section-title {
+    color: var(--text);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.contact-form-improved {
+    max-width: 600px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.contact-form-improved input,
+.contact-form-improved textarea {
+    background-color: transparent;
+    border: 1px solid var(--border-muted);
+    color: var(--text);
+    padding: 15px;
+    font-size: 0.9rem;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    transition:  transform var(--transition), opacity var(--transition);
+}
+
+.contact-form-improved textarea {
+    grid-column: 1 / -1; /* Membentang penuh */
+}
+
+.contact-form-improved input[readonly] {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--input-disabled);
+    cursor: not-allowed;
+}
+
+.contact-form-improved input[readonly]:focus {
+    border-color: var(--border-muted);
+}
+
+.contact-form-improved input:focus,
+.contact-form-improved textarea:focus {
+    border-color: var(--gold);
+}
+
+.contact-form-improved .btn-submit {
+    grid-column: 1 / -1;
+    background-color: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:  transform var(--transition), opacity var(--transition);
+}
+
+.contact-form-improved .btn-submit:hover {
+    background-color: var(--gold);
+    color: var(--black);
+}
+
+/* =====================================================
+   UI/UX PRO MAX LOGIN LAYER
+   ===================================================== */
+html {
+    scroll-behavior: smooth;
+    background: var(--black);
+}
+
+body {
+    background: var(--black);
+    color: var(--text-platinum);
+    font-family: var(--font-body);
+}
+
+a,
+button,
+input[type="submit"],
+input[type="button"] {
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.74);
+    border-bottom: 1px solid var(--border-glass);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    transition:  transform var(--transition), opacity var(--transition);
+}
+
+.navbar.is-scrolled {
+    box-shadow: 0 18px 52px var(--shadow);
+    border-bottom-color: var(--border-gold);
+}
+
+.nav-item {
+    min-height: 44px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition:  transform var(--transition), opacity var(--transition);
+}
+
+.nav-item:hover::after,
+.nav-item:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.hero-login::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 74% 26%, rgba(255, 183, 0, 0.18), transparent 24%),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.54));
+    pointer-events: none;
+}
+
+.hero-login::after {
+    content: "";
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.login-card,
+.contact-login-note,
+.contact-form-improved {
+    background: var(--glass);
+    border: 1px solid var(--border-glass);
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 24px 80px var(--shadow);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.form-input,
+.contact-form-improved input,
+.contact-form-improved textarea {
+    background: rgba(255, 255, 255, 0.035);
+    border-color: var(--border-glass);
+    color: var(--text);
+}
+
+.form-input:focus,
+.contact-form-improved input:focus,
+.contact-form-improved textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(255, 183, 0, 0.10);
+}
+
+.btn-signin,
+.btn-submit {
+    min-height: 44px;
+    background: var(--gold);
+    color: var(--black);
+    border: 1px solid var(--gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:  transform var(--transition), opacity var(--transition);
+}
+
+.btn-signin:hover,
+.btn-signin:focus-visible,
+.btn-submit:hover,
+.btn-submit:focus-visible {
+    transform: translateY(-2px);
+    opacity: 0.94;
+}
+
+
+/* Requested cleanup: remove gold top border from contact form area */
+.contact-form-improved,
+.contact-login-note {
+    border-top: 1px solid var(--border-glass) !important;
+    box-shadow: 0 24px 80px var(--shadow) !important;
+}

@@ -1,0 +1,830 @@
+/* =====================================================
+   fleet-style.css — Porsche Luxe Drive (v2)
+   Extends stylecss.css — no SVG placeholders,
+   real images, pagination support
+   ===================================================== */
+
+/* ── Active nav ── */
+.nav-active { color: var(--gold) !important; }
+
+/* ════════════════════════════════
+   FLEET HERO
+════════════════════════════════ */
+.fleet-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 5%;
+    min-height: 55vh;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.72) 46%, rgba(0,0,0,0.34) 100%),
+        linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.76) 100%),
+        url("../assets/fleet bg.png") center center / cover no-repeat;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+.fleet-hero-content { max-width: 55%; position: relative; z-index: 1; }
+.highlight-gold      { color: var(--gold); }
+
+.fleet-hero-stats {
+    background-color: rgba(5, 5, 5, 0.82);
+    border: 1px solid rgba(255, 183, 0, 0.18);
+    padding: 35px;
+    width: 350px;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(8px);
+}
+.gold-value { color: var(--gold) !important; }
+
+/* ════════════════════════════════
+   FILTER BAR
+════════════════════════════════ */
+.filter-bar {
+    background-color: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.filter-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+.filter-label {
+    color: var(--text-ghost);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+.filter-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.filter-btn {
+    background-color: transparent;
+    color: var(--text-subtle);
+    border: 1px solid var(--border-soft);
+    padding: 8px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition:  transform var(--transition), opacity var(--transition);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.filter-btn:hover { border-color: var(--text-dim); color: var(--text); }
+.filter-btn.active {
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: var(--black);
+}
+.filter-count { font-weight: 400; opacity: 0.7; font-size: 0.6rem; }
+
+.fleet-count-label {
+    margin-left: auto;
+    color: var(--text-ghost);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* ════════════════════════════════
+   FLEET GRID
+════════════════════════════════ */
+.fleet-section { padding: 60px 5%; background-color: var(--black); }
+
+.fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    width: 100%;
+    box-sizing: border-box;
+    align-items: stretch;
+}
+
+/* ════════════════════════════════
+   CAR CARD
+════════════════════════════════ */
+.car-card {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+    transition:  transform var(--transition), opacity var(--transition);
+    flex-shrink: 0;
+}
+.car-card:hover {
+    border-color: var(--border-muted);
+    transform: translateY(-3px);
+    z-index: 2;
+}
+.featured-card { border-color: var(--border); }
+.featured-card:hover {
+    border-color: var(--border-muted);
+    box-shadow: none;
+}
+
+@keyframes fadeInCard {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Badge ── */
+.card-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    z-index: 3;
+}
+.badge-available    { background: var(--surface-green); color: var(--success-mid);  border: 1px solid var(--border-success); }
+.badge-booked       { background: var(--surface-red-soft); color: var(--danger);  border: 1px solid var(--border-danger-soft); }
+.badge-maintenance  { background: var(--surface-amber); color: var(--gold);  border: 1px solid var(--border-gold-deep); }
+
+/* ── Car Visual / Image  —  landscape area ~60% of card ── */
+.car-visual {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    position: relative;
+}
+.no-img-bg {
+    background: repeating-linear-gradient(
+        45deg,
+        var(--surface-muted),
+        var(--surface-muted) 10px,
+        var(--surface-2) 10px,
+        var(--surface-2) 20px
+    );
+}
+
+.car-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transition:  transform var(--transition), opacity var(--transition);
+    display: block;
+}
+.car-card:hover .car-img { transform: scale(1.06); }
+.car-dimmed { filter: brightness(0.35) grayscale(0.6) !important; }
+
+/* Placeholder saat belum ada gambar */
+.no-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--border-soft);
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+/* Overlay teks nama mobil di atas gambar */
+.car-model-overlay {
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.15);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    pointer-events: none;
+}
+/* Kalau ada gambar, overlay jadi putih agar terbaca */
+.car-visual:has(.car-img) .car-model-overlay {
+    color: rgba(255,255,255,0.55);
+    background: linear-gradient(transparent, rgba(0,0,0,0.6));
+    bottom: 0; right: 0; left: 0;
+    padding: 20px 14px 10px;
+    text-align: right;
+    font-size: 0.72rem;
+}
+
+.gold-overlay   { color: rgba(255,255,255,0.55); }
+.blue-overlay   { color: rgba(0,180,255,0.3); }
+.brown-overlay  { color: rgba(200,168,48,0.3); }
+
+/* ── Card Info ── */
+.card-info {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 18px 18px 16px !important;
+    background: var(--surface);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+.car-year {
+    display: block;
+    font-size: 0.62rem;
+    color: var(--text-ghost);
+    letter-spacing: 2px;
+    margin-bottom: 3px;
+}
+.car-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--text);
+    letter-spacing: 0.5px;
+    line-height: 1.18;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+}
+.car-category-tag {
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--text-ghost);
+    border: 1px solid var(--border-soft);
+    padding: 3px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+.tag-gold    { color: var(--text-ghost); border-color: var(--border-soft); }
+.tag-blue    { color: var(--electric); border-color: var(--border-electric); }
+.tag-classic { color: var(--gold-old); border-color: var(--border-classic); }
+
+/* ── Specs ── */
+.card-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--surface-line);
+    margin-bottom: 12px;
+}
+.spec-item {
+    padding: 6px 8px;
+    border-right: 1px solid var(--surface-line);
+}
+.spec-item:last-child { border-right: none; }
+.spec-label {
+    display: block;
+    font-size: 0.56rem;
+    color: var(--text-ghost);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+.spec-val {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--text-soft);
+    letter-spacing: 0.5px;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* ── Card Footer ── */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 4px;
+}
+.price-block   { display: flex; flex-direction: column; }
+.price-from    { font-size: 0.56rem; color: var(--text-ghost); letter-spacing: 1.5px; }
+.price-amount  {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+.price-per   { font-size: 0.6rem; color: var(--text-subtle); font-weight: 400; }
+.gold-price  { color: var(--text); }
+.dim-price   { color: var(--border-muted); }
+
+.btn-book {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-muted);
+    padding: 10px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition:  transform var(--transition), opacity var(--transition);
+}
+.btn-book:hover { border-color: var(--text); background: var(--text); color: var(--black); }
+.btn-book-gold  { background: transparent; border-color: var(--border-muted); color: var(--text); }
+.btn-book-gold:hover { border-color: var(--text); background: var(--text); color: var(--black); }
+.btn-unavailable {
+    background: transparent !important;
+    color: var(--text-disabled) !important;
+    border-color: var(--border-strong) !important;
+    cursor: not-allowed !important;
+    font-size: 0.6rem !important;
+}
+
+/* ════════════════════════════════
+   EMPTY STATE
+════════════════════════════════ */
+.empty-state {
+    text-align: center;
+    padding: 80px 5%;
+    color: var(--border-muted);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+/* ════════════════════════════════
+   PAGINATION
+════════════════════════════════ */
+.pagination {
+    padding: 50px 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+.pagination-inner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pg-btn {
+    background: transparent;
+    color: var(--text-subtle);
+    border: 1px solid var(--border-soft);
+    padding: 10px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    display: inline-block;
+    transition:  transform var(--transition), opacity var(--transition);
+}
+.pg-btn:hover      { border-color: var(--gold); color: var(--gold); }
+.pg-disabled       { color: var(--border-ui); border-color: var(--surface-line); cursor: default; pointer-events: none; }
+
+.pg-numbers {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.pg-num {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: var(--text-dim);
+    border: 1px solid var(--border-strong);
+    text-decoration: none;
+    transition:  transform var(--transition), opacity var(--transition);
+}
+.pg-num:hover  { border-color: var(--text-dim); color: var(--text); }
+.pg-active     { background: var(--gold); border-color: var(--gold); color: var(--black); }
+
+.pg-ellipsis {
+    color: var(--border-muted);
+    font-size: 0.8rem;
+    padding: 0 4px;
+    user-select: none;
+}
+
+.pg-info {
+    font-size: 0.65rem;
+    color: var(--border-muted);
+    letter-spacing: 2px;
+}
+
+/* ════════════════════════════════
+   LOAD MORE
+════════════════════════════════ */
+.load-more-row {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0 10px;
+}
+.btn-load-more {
+    background: transparent;
+    color: var(--text-subtle);
+    border: 1px solid var(--border-ui);
+    padding: 14px 40px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition:  transform var(--transition), opacity var(--transition);
+    text-decoration: none;
+    display: inline-block;
+}
+.btn-load-more:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ════════════════════════════════
+   CTA STRIP
+════════════════════════════════ */
+.cta-strip {
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 70px 5%;
+}
+.cta-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+.cta-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 0.95;
+    color: var(--text);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+.cta-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    flex-shrink: 0;
+}
+.cta-sub {
+    font-size: 0.7rem;
+    color: var(--text-ghost);
+    letter-spacing: 1px;
+}
+.btn-wa-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 210px;
+    padding: 15px 28px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-ui);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform var(--transition), opacity var(--transition), border-color var(--transition);
+}
+.btn-wa-contact:hover,
+.btn-wa-contact:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--text-dim);
+    opacity: 0.9;
+}
+.wa-contact-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex: 0 0 20px;
+}
+
+/* ══ SEARCH BAR ══════════════════════════════════════════ */
+.search-form {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+.search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.search-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--text-ghost);
+    pointer-events: none;
+    flex-shrink: 0;
+}
+.search-input {
+    background: var(--surface-2);
+    border: 1px solid var(--border-soft);
+    color: var(--text-soft);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 9px 36px 9px 34px;
+    width: 200px;
+    outline: none;
+    transition:  transform var(--transition), opacity var(--transition);
+}
+.search-input::placeholder { color: var(--border-muted); }
+.search-input:focus {
+    border-color: var(--gold);
+    width: 240px;
+}
+.search-clear {
+    position: absolute;
+    right: 10px;
+    color: var(--text-dim);
+    font-size: 0.65rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    transition:  transform var(--transition), opacity var(--transition);
+    line-height: 1;
+}
+.search-clear:hover { color: var(--danger-strong); }
+
+/* Banner hasil pencarian */
+.search-result-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--surface-line);
+    margin-top: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.search-result-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-dim);
+}
+.search-keyword {
+    color: var(--gold);
+    font-style: italic;
+}
+.search-clear-full {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--text-ghost);
+    text-decoration: none;
+    border: 1px solid var(--border-soft);
+    padding: 5px 12px;
+    transition:  transform var(--transition), opacity var(--transition);
+}
+.search-clear-full:hover { color: var(--danger-strong); border-color: var(--border-danger); }
+
+/* ── Responsive Grid ── */
+@media (max-width: 1024px) {
+    .fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    width: 100%;
+    box-sizing: border-box;
+}
+}
+@media (max-width: 600px) {
+    .fleet-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    width: 100%;
+    box-sizing: border-box;
+}
+    .car-card {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: visible;
+    position: relative;
+    transition:  transform var(--transition), opacity var(--transition);
+    flex-shrink: 0;
+}
+}
+
+/* =====================================================
+   UI/UX PRO MAX FLEET LAYER
+   ===================================================== */
+.fleet-hero {
+    border-bottom: 1px solid var(--border-gold);
+    background:
+        radial-gradient(circle at 82% 18%, rgba(255, 183, 0, 0.18), transparent 24%),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.76) 48%, rgba(0, 0, 0, 0.36) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.10) 0%, rgba(0, 0, 0, 0.82) 100%),
+        url("../assets/fleet bg.png") center center / cover no-repeat;
+}
+
+.fleet-hero::after {
+    content: "";
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.fleet-hero-stats {
+    background: var(--glass);
+    border: 1px solid var(--border-glass);
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 24px 80px var(--shadow);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.filter-bar {
+    top: 0;
+    background: rgba(0, 0, 0, 0.74);
+    border-bottom: 1px solid var(--border-glass);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.filter-btn,
+.pg-btn,
+.pg-num,
+.btn-load-more,
+.btn-book,
+.search-clear-full {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:  transform var(--transition), opacity var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn:focus-visible,
+.pg-btn:hover,
+.pg-btn:focus-visible,
+.pg-num:hover,
+.pg-num:focus-visible,
+.btn-load-more:hover,
+.btn-load-more:focus-visible,
+.btn-book:hover,
+.btn-book:focus-visible,
+.search-clear-full:hover,
+.search-clear-full:focus-visible {
+    transform: translateY(-2px);
+}
+
+.car-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+    border-color: var(--border-glass);
+    position: relative;
+    transition:  transform var(--transition), opacity var(--transition);
+}
+
+.car-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 5;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition:  transform var(--transition), opacity var(--transition);
+}
+
+.car-card:hover,
+.car-card:focus-within {
+    transform: translateY(-6px);
+    border-color: var(--border-gold);
+}
+
+.car-card:hover::before,
+.car-card:focus-within::before {
+    transform: scaleX(1);
+}
+
+.car-img {
+    transition:  transform var(--transition), opacity var(--transition);
+}
+
+.card-badge,
+.car-category-tag {
+    background: rgba(0, 0, 0, 0.58);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+.badge-available { color: var(--success); border-color: rgba(102, 255, 136, 0.35); }
+.badge-booked { color: var(--danger); border-color: rgba(255, 107, 107, 0.35); }
+.badge-maintenance { color: var(--gold); border-color: var(--border-gold); }
+
+.search-input {
+    transition:  transform var(--transition), opacity var(--transition);
+}
+
+.search-input:focus {
+    width: 200px;
+    transform: scaleX(1.04);
+    transform-origin: left;
+}
+
+
+.car-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.car-card {
+    cursor: pointer;
+}
+
+.tag-blue,
+.tag-classic,
+.tag-gold {
+    color: var(--text-platinum);
+    border-color: var(--border-glass);
+}
+
+.car-card:hover .car-category-tag,
+.car-card:focus-within .car-category-tag {
+    color: var(--gold);
+    border-color: var(--border-gold);
+}
+
+/* =====================================================
+   Requested cleanup: remove gold border accents on Fleet
+   ===================================================== */
+.fleet-hero {
+    border-bottom: 1px solid var(--surface-line) !important;
+}
+
+.fleet-hero::after,
+.car-card::before {
+    display: none !important;
+    background: transparent !important;
+}
+
+.fleet-hero-stats {
+    border-top: 1px solid var(--border-glass) !important;
+    box-shadow: 0 24px 80px var(--shadow) !important;
+}
+
+.car-card:hover,
+.car-card:focus-within {
+    border-color: var(--border-muted) !important;
+}
+
+.car-card:hover .car-category-tag,
+.car-card:focus-within .car-category-tag {
+    color: var(--text-platinum) !important;
+    border-color: var(--border-glass) !important;
+}
+
+.search-input:focus {
+    border-color: var(--border-muted) !important;
+}
